@@ -1,0 +1,39 @@
+[imperial]
+base_url = "https://api.imperial.space"
+keypair_path = "~/.config/solana/id.json"
+jwt_cache_path = ".imperial-jwt.json"
+
+[risk]
+max_total_notional_usd = 5000.0
+max_per_asset_notional_usd = 1500.0
+max_per_venue_notional_usd = 2500.0
+max_leverage = 3.0
+liq_buffer_pct = 25.0
+max_open_pairs = 4
+daily_drawdown_halt_usd = 200.0
+
+[strategy]
+min_edge_per_hour_bps = 0.05
+target_hold_hours = 8.0
+min_profit_after_costs_usd = 0.0
+assets = []
+max_funding_rate_per_hour_bps = 50.0   # reject implausible venue rates
+
+[loop]
+scan_interval_secs = 30
+monitor_interval_secs = 5
+
+[exec]
+slippage_bps = 25
+priority_fee_override = 0
+default_profile_index = 0
+
+[paper]
+notional_usd = 1000.0
+leverage = 3.0
+hold_hours = 8.0
+score_top_k = 8
+ledger_path = "paper_trades.jsonl"
+phoenix_depth_band_bps = 25.0
+phoenix_depth_consume_fraction = 0.25
+min_trade_notional_usd = 200.0

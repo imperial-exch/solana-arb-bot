@@ -1,0 +1,37 @@
+# Tiny thresholds + short hold so we can actually see the full
+# open → accrue → close → ledger → `bot pnl` path in seconds.
+[imperial]
+base_url = "https://api.imperial.space"
+keypair_path = "~/.config/solana/id.json"
+jwt_cache_path = ".imperial-jwt.json"
+
+[risk]
+max_total_notional_usd = 100000.0
+max_per_asset_notional_usd = 100000.0
+max_per_venue_notional_usd = 100000.0
+max_leverage = 3.0
+liq_buffer_pct = 25.0
+max_open_pairs = 20
+daily_drawdown_halt_usd = 1000.0
+
+[strategy]
+min_edge_per_hour_bps = -1e6   # smoke: accept anything, including net-loss
+target_hold_hours = 0.01
+min_profit_after_costs_usd = -1e9
+assets = []
+
+[loop]
+scan_interval_secs = 5
+monitor_interval_secs = 5
+
+[exec]
+slippage_bps = 25
+priority_fee_override = 0
+default_profile_index = 0
+
+[paper]
+notional_usd = 1000.0
+leverage = 3.0
+hold_hours = 0.0028   # ~10s, so closes fire during the smoke run
+score_top_k = 5
+ledger_path = "paper_trades.smoke.jsonl"

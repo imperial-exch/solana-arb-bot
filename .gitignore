@@ -1,0 +1,16 @@
+/target
+**/*.rs.bk
+Cargo.lock.bak
+
+# Secrets and runtime state
+.imperial-jwt*
+*.keypair.json
+config/*.local.toml
+.env
+.env.*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store

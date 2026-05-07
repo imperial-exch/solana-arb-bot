@@ -1,0 +1,44 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/imperial-client",
+    "crates/signer",
+    "crates/strategy",
+    "crates/executor",
+    "crates/risk",
+    "crates/bot",
+]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.80"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/HunterSimmons/solana-arb-bot"
+
+[workspace.dependencies]
+anyhow = "1"
+async-trait = "0.1"
+bs58 = "0.5"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+config = "0.14"
+ed25519-dalek = "2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sled = "0.34"
+solana-sdk = "2"
+thiserror = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+# Internal crates
+imperial-client = { path = "crates/imperial-client" }
+signer = { path = "crates/signer" }
+strategy = { path = "crates/strategy" }
+executor = { path = "crates/executor" }
+risk = { path = "crates/risk" }
+shellexpand = "3"

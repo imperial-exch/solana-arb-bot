@@ -1,0 +1,27 @@
+[package]
+name = "bot"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bot"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+config.workspace = true
+executor.workspace = true
+imperial-client.workspace = true
+risk.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+signer.workspace = true
+strategy.workspace = true
+shellexpand = "3"
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
